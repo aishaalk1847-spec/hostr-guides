@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paragraph Boxes — Copy Helper</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#06b6d4;
+      --muted:#9aa4b2;
+      --text:#e6eef6;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#071226 0%, #071a2b 100%);
+      color:var(--text);
+      padding:24px;
+      box-sizing:border-box;
+    }
+    .wrap{max-width:980px;margin:0 auto;}
+    h1{margin:0 0 10px;font-size:20px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    textarea{
+      width:100%;
+      min-height:180px;
+      border-radius:8px;
+      padding:12px;
+      box-sizing:border-box;
+      border:1px solid rgba(255,255,255,0.04);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:var(--text);
+      resize:vertical;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;
+      font-size:13px;
+    }
+    .controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    button{
+      background:var(--accent);
+      color:#042027;
+      border:0;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(6,182,212,0.12);
+    }
+    button.ghost{
+      background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.04);
+      box-shadow:none;font-weight:600;
+    }
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:18px}
+    .box{
+      background:var(--card);
+      padding:12px;
+      border-radius:10px;
+      position:relative;
+      overflow:auto;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .box pre{
+      margin:0;
+      white-space:pre-wrap;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;
+      color:var(--text);
+      font-size:13px;
+    }
+    .copy-btn{
+      position:absolute;right:10px;top:10px;
+      padding:6px 8px;font-size:12px;border-radius:8px;
+      background:rgba(255,255,255,0.04);color:var(--text);border:0;cursor:pointer;
+    }
+    .meta{margin-top:8px;color:var(--muted);font-size:13px}
+    .notice{margin-top:12px;color:var(--muted);font-size:13px}
+    .top-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+    .count{color:var(--muted);font-size:13px}
+    footer{margin-top:24px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:520px){
+      button{padding:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Paragraph Boxes — Copy Helper</h1>
+    <p class="lead">Paste your multi-paragraph content below. Use lines containing only hyphens (-) to separate boxes. Then click "Generate Boxes".</p>
+
+    <textarea id="input">
+When i join xx:30
+-
+:lobbydoors
+-
+:host me
+-
+:sessionstauts waiting
+-
+:stickymessage [👋] Salutations Staff! Welcome to the 8 am EST training, PTS will be enabled soon. | Host: 14a0l
+-
+
+:pm admins 👋| Hello, everyone! I'm Aisha I will be your host for todays session 12 am EST, please head to staff room and wait to get logged!
+-
+
+:adminjoinlogs
+-
+👋| Hello! Welcome to my session, Guides open? And what is your prefer role?
+
+-
+At xx:59
+-
+
+:Unslock
+-
+:sessionstatus open
+-
+:announcetraining
+-
+
+Xx:00
+-
+
+:sm Welcome to the 8am EST training session! You will be given 4 minutes to ask any questions you might have. State "!pts" in the chat and a member of our staff will approach you to assist you.
+
+-
+!pts
+
+--
+:sm The countdown has now ended. Trainees, please remain on the white lines. Trainers, please make your way back to the stage to commence the session.
+:slock
+-
+:sessionstatus started
+-
+:sm [👋]Greetings, everyone! Welcome to the training session. Before we start, we would like to go over some vital information that will help you during this session.
+-
+:sm l. Be respectful and courteous towards your trainers and assistants, as they are taking valuable time out of their day to train you.
+-
+:sm ll. Please alert your trainer before going AFK. Failure to do so will result in a dismissal from this session.
+-
+
+:sm lll. Trolling within our training sessions is not allowed, doing so will have you dismissed.
+-
+:sm lV. Please avoid discussing the answers with others during the trivia. If caught, it could result in dismissal.
+-
+:sm [📝]Our procedures guide can be found in our communications server, it can be opened at any time during this training. It is advised for you to review them before performing them on clients.
+-
+:sm [📋]Grammar is not required at the dentist. However, it is recommended that you use it if you'd like to become an MR+.
+-
+:sm [🏁]We have now finished going over the rules. Please ensure you are following them. Trainers, you may head to your groups. Trainees, please be patient while you are teleported to your groups.
+-
+:pm admins Please proceed to your stations.
+-
+:pm admins 💬| Hello everyone! I’m your host, Steve! I’ll be sending a total of three check-ups throughout today’s training session. Stay focused, do your best, and good luck to all and have a good session!
+-
+:pm admins [🧩] Second Check-Up! You should now be at the demonstration/roleplay stage by now. Everything’s coming together wonderfully keep showing that teamwork and professionalism!
+-
+:pm admins [🏁] Final Check-Up! Demo session should be close to finishing! You’ve all done an incredible job today. Where should we take our group photo? Stage, trivia room, demo room.
+-
+:sessionstatus remove
+    </textarea>
+
+    <div class="controls">
+      <button id="genBtn">Generate Boxes</button>
+      <button id="copyAll" class="ghost">Copy All Boxes</button>
+      <button id="downloadHTML" class="ghost">Download Page HTML</button>
+      <div style="flex:1"></div>
+      <div class="count" id="count">Boxes: 0</div>
+    </div>
+
+    <div id="grid" class="grid" aria-live="polite"></div>
+
+    <div class="notice">Tip: separators are any line that contains only one or more hyphens (e.g. "-" or "----"). You can edit the text and regenerate at any time.</div>
+
+    <footer>Open locally or host on GitHub Pages (push this file to your repo's root or <code>docs/</code> folder and enable Pages).</footer>
+  </div>
+
+  <script>
+    const input = document.getElementById('input');
+    const genBtn = document.getElementById('genBtn');
+    const grid = document.getElementById('grid');
+    const countEl = document.getElementById('count');
+    const copyAllBtn = document.getElementById('copyAll');
+    const downloadBtn = document.getElementById('downloadHTML');
+
+    function parseSections(text){
+      // Split into lines and treat any line containing only hyphens (and whitespace) as a separator.
+      const lines = text.replace(/\r/g,'').split('\\n');
+      const sections = [];
+      let curr = [];
+      for (let l of lines){
+        if (/^\\s*-+\\s*$/.test(l)){
+          const joined = curr.join('\\n').trim();
+          if (joined) sections.push(joined);
+          curr = [];
+        } else {
+          curr.push(l);
+        }
+      }
+      const last = curr.join('\\n').trim();
+      if (last) sections.push(last);
+      return sections;
+    }
+
+    function makeBox(content, index){
+      const box = document.createElement('div');
+      box.className = 'box';
+      const pre = document.createElement('pre');
+      pre.textContent = content;
+      box.appendChild(pre);
+
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.setAttribute('aria-label', `Copy box ${index+1}`);
+      btn.innerText = 'Copy';
+      btn.addEventListener('click', async () => {
+        await copyText(content);
+        const old = btn.innerText;
+        btn.innerText = 'Copied';
+        setTimeout(()=> btn.innerText = old, 1200);
+      });
+      box.appendChild(btn);
+
+      return box;
+    }
+
+    async function copyText(text){
+      if (!text) return;
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try{
+          document.execCommand('copy');
+        }catch(err){}
+        document.body.removeChild(ta);
+      }
+    }
+
+    function render(){
+      grid.innerHTML = '';
+      const sections = parseSections(input.value || '');
+      countEl.textContent = 'Boxes: ' + sections.length;
+      if (sections.length === 0){
+        grid.innerHTML = '<div class="notice">No boxes found. Add text and use lines with only "-" to separate boxes, then click "Generate Boxes".</div>';
+        return;
+      }
+      sections.forEach((s,i) => {
+        grid.appendChild(makeBox(s,i));
+      });
+    }
+
+    genBtn.addEventListener('click', render);
+
+    copyAllBtn.addEventListener('click', async () => {
+      const secs = parseSections(input.value || '');
+      if (secs.length === 0) return alert('No boxes to copy');
+      const joined = secs.join('\\n\\n---\\n\\n');
+      await copyText(joined);
+      copyAllBtn.innerText = 'Copied';
+      setTimeout(()=> copyAllBtn.innerText = 'Copy All Boxes', 1200);
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'paragraph-boxes.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Auto-generate on first load
+    window.addEventListener('load', render);
+  </script>
+</body>
+</html>
